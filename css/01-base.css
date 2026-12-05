@@ -1,0 +1,69 @@
+/* ============================================================
+ * 01-base.css · 全局变量与基础样式
+ * 终末地式「工业编辑风」：纸 / 墨 / 信号黄，全直角，等宽数字。
+ * 变量、重置、body 骨架，以及 sr / pc-hint / pc-only 等全局工具类。
+ * 所有样式表按 index.html 中的顺序加载。
+ * ============================================================ */
+
+:root{
+  /* 纸与墨 */
+  --paper:#ffffff;
+  --paper-hi:#f3f3ed;
+  --paper-lo:#d9dad2;
+  --ink:#101110;
+
+  /* 线与文字 */
+  --line:#b9bab2;
+  --line-ink:#2c2f2a;
+  --muted:#5b5e56;
+  --muted-on-ink:#9a9e96;
+
+  /* 信号色：只用于需要被看见的那一处 */
+  --signal:#fff500;
+  --signal-deep:#e6dc00;
+
+  /* 预览舞台（墨色操作区） */
+  --stage: linear-gradient(180deg, #2c2d32, #000);
+  --stage-line:rgba(232,232,226,.07);
+  --stage-ink:#f2f2ec;
+
+  /* 字体：Bahnschrift 做宽体标题，Consolas 做读数 */
+  --font-ui:"Microsoft YaHei UI","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+  --font-display:"Bahnschrift","DIN Alternate","Arial Narrow","Microsoft YaHei UI",sans-serif;
+  --font-mono:"Consolas","Cascadia Mono","SFMono-Regular","Menlo",monospace;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+html,body{height:100%;}
+
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--font-ui); font-size:14px;
+  font-variant-numeric:tabular-nums;
+  overscroll-behavior:none;
+  display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden;
+  user-select:none; -webkit-user-select:none;
+}
+
+::selection{background:var(--signal); color:var(--ink);}
+
+:focus-visible{
+  outline:2px solid var(--ink);
+  outline-offset:2px;
+  box-shadow:0 0 0 4px var(--signal);
+}
+
+button{font-family:inherit; color:inherit; cursor:pointer;}
+input,select{font-family:inherit;}
+
+::-webkit-scrollbar{width:6px; height:6px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--line); border:1px solid var(--paper);}
+::-webkit-scrollbar-thumb:hover{background:var(--ink);}
+
+input[type=file]{display:none;}
+
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
+.pc-hint{display:none;}
+.pc-only{display:none;}

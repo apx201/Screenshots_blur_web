@@ -1,0 +1,180 @@
+/* ============================================================
+ * 05-motion.css · 动效
+ * 终末地式动效：黄色擦入、定向揭示、克制的呼吸感。
+ * 只用 opacity / transform / clip-path / background-position，
+ * 不改变布局；系统开启「减少动态效果」时全部关闭。
+ * 必须最后加载。
+ * ============================================================ */
+
+/* ---------- 关键帧 ---------- */
+@keyframes ef-fade{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+@keyframes ef-rise{
+  from{opacity:0; transform:translateY(6px);}
+  to{opacity:1; transform:translateY(0);}
+}
+@keyframes ef-slide-r{
+  from{opacity:0; transform:translateX(6px);}
+  to{opacity:1; transform:translateX(0);}
+}
+@keyframes ef-wipe{
+  from{clip-path:inset(0 100% 0 0);}
+  to{clip-path:inset(0 0 0 0);}
+}
+@keyframes ef-stem{
+  from{transform:scaleY(0);}
+  to{transform:scaleY(1);}
+}
+@keyframes ef-arm{
+  from{transform:scaleX(0);}
+  to{transform:scaleX(1);}
+}
+@keyframes ef-underline{
+  from{transform:scaleX(0);}
+  to{transform:scaleX(1);}
+}
+@keyframes ef-badge{
+  from{opacity:0; transform:translateY(-4px);}
+  to{opacity:1; transform:translateY(0);}
+}
+@keyframes ef-pop{
+  from{opacity:0; transform:scale(.97);}
+  to{opacity:1; transform:scale(1);}
+}
+@keyframes ef-check{
+  from{opacity:0; transform:rotate(40deg) scale(0);}
+  to{opacity:1; transform:rotate(40deg) scale(1);}
+}
+@keyframes ef-breathe{
+  0%, 100%{opacity:1;}
+  50%{opacity:.45;}
+}
+@keyframes ef-scan{
+  0%{background-position:0 220%;}
+  100%{background-position:0 -120%;}
+}
+@keyframes ef-shine{
+  from{left:-60%;}
+  to{left:130%;}
+}
+
+/* ---------- 仅在允许动效时启用 ---------- */
+@media (prefers-reduced-motion: no-preference){
+
+  /* ===== 首屏：从黑条、纸带、舞台依次揭示 ===== */
+  .stage{animation:ef-fade .55s ease .05s backwards;}
+
+  .bar .logo::before{
+    animation:ef-stem .42s cubic-bezier(.2,.8,.2,1) .10s backwards;
+    transform-origin:top;
+  }
+  .bar .logo span{
+    animation:ef-arm .42s cubic-bezier(.2,.8,.2,1) backwards;
+    transform-origin:left;
+  }
+  .bar .logo span:nth-child(1){animation-delay:.20s;}
+  .bar .logo span:nth-child(2){animation-delay:.28s;}
+  .bar .logo span:nth-child(3){animation-delay:.36s;}
+
+  .bar h1{animation:ef-rise .5s cubic-bezier(.2,.8,.2,1) .16s backwards;}
+  .bar .count{animation:ef-slide-r .5s cubic-bezier(.2,.8,.2,1) .32s backwards;}
+
+  .modebar{animation:ef-wipe .5s cubic-bezier(.2,.8,.2,1) .22s backwards;}
+  .modetab{animation:ef-rise .4s cubic-bezier(.2,.8,.2,1) backwards;}
+  .modetab:nth-child(1){animation-delay:.30s;}
+  .modetab:nth-child(2){animation-delay:.36s;}
+  .modetab:nth-child(3){animation-delay:.42s;}
+  .modetab:nth-child(4){animation-delay:.48s;}
+
+  .panel{animation:ef-fade .45s ease .28s backwards;}
+  .thumbs{animation:ef-rise .45s cubic-bezier(.2,.8,.2,1) .34s backwards;}
+  .actions{animation:ef-rise .45s cubic-bezier(.2,.8,.2,1) .46s backwards;}
+
+  .empty > *{animation:ef-rise .5s cubic-bezier(.2,.8,.2,1) backwards;}
+  .empty > :nth-child(1){animation-delay:.12s;}
+  .empty > :nth-child(2){animation-delay:.18s;}
+  .empty > :nth-child(3){animation-delay:.22s;}
+  .empty > :nth-child(4){animation-delay:.28s;}
+
+  /* 空状态：一条很淡的扫描带缓慢下移 */
+  .empty::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg,
+      transparent 0%, rgba(255,245,0,.045) 48%,
+      rgba(255,245,0,.10) 50%, rgba(255,245,0,.045) 52%, transparent 100%);
+    background-size:100% 220%;
+    background-position:0 -120%;
+    animation:ef-scan 7s linear infinite;
+  }
+
+  /* ===== 状态切换 ===== */
+  .modetab.on::after,
+  .tab.on::after,
+  .ratios .rtab.on::after{
+    animation:ef-underline .28s cubic-bezier(.2,.8,.2,1) backwards;
+    transform-origin:left;
+  }
+
+  .badge{animation:ef-badge .28s ease backwards;}
+
+  /* 切换模式时，面板内容快速淡入 */
+  .sect.only-blur, .sect.only-crop, .sect.only-trim, .sect.only-key{
+    animation:ef-fade .24s ease backwards;
+  }
+
+  .busy.show .box{animation:ef-pop .22s cubic-bezier(.2,.8,.2,1) backwards;}
+  .busy .bar2 i{transition:width .22s ease;}
+
+  .chk input:checked::after{
+    animation:ef-check .18s ease backwards;
+    transform-origin:center;
+  }
+
+  /* ===== 交互反馈 ===== */
+  .modetab, .tab, .ratios .rtab, .chip, .rect-item, .btn, .thumb-add, .empty .pick{
+    transition:background-color .16s ease, color .16s ease,
+      border-color .16s ease, transform .12s ease;
+  }
+  .modetab:active, .tab:active, .ratios .rtab:active,
+  .chip:active, .rect-item:active, .btn:active, .thumb-add:active, .empty .pick:active{
+    transform:translateY(1px);
+  }
+
+  /* 主按钮 / 选择图片：扫过一道高光 */
+  .btn, .empty .pick{position:relative; overflow:hidden;}
+  .btn::after, .empty .pick::after{
+    content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%;
+    background:linear-gradient(100deg,
+      transparent 0%, rgba(255,255,255,.38) 50%, transparent 100%);
+    transform:skewX(-20deg); pointer-events:none;
+  }
+  .btn:not(:disabled):hover::after,
+  .empty .pick:hover::after{animation:ef-shine .55s ease;}
+
+  /* 缩略图选中反馈 */
+  .thumb-item{transition:border-color .15s ease, box-shadow .15s ease;}
+
+  /* 滑块：按住时手柄轻微放大并透出黄圈 */
+  .slider .thumb{
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .slider:active .thumb{
+    transform:scale(1.08);
+    box-shadow:0 0 0 3px rgba(255,245,0,.35);
+  }
+
+  /* 舞台角标：缓慢呼吸 */
+  .stage::before, .stage::after{
+    animation:ef-breathe 5s ease-in-out infinite;
+  }
+}
+
+/* ---------- 减少动态效果：全部关掉 ---------- */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation:none !important;
+    transition:none !important;
+  }
+}

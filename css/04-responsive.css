@@ -1,0 +1,107 @@
+/* ============================================================
+ * 04-responsive.css · 响应式断点
+ * 宽屏双栏、横屏手机紧凑双栏、极窄屏压缩；必须最后加载以覆盖基础规则。
+ * 所有样式表按 index.html 中的顺序加载。
+ * ============================================================ */
+
+/* ---------- 极窄屏：收紧顶栏 ---------- */
+@media (max-width: 380px) {
+  .bar h1{font-size:16px;}
+  .bar h1::after{display:none;}
+  .bar .count{font-size:9px; padding:3px 5px;}
+  .bar .count::before{content:""; margin:0;}
+  .modetab{font-size:12px;}
+  .modetab::before{margin-right:3px;}
+}
+
+/* ---------- PC / 平板：宽屏双栏 ---------- */
+@media (min-width: 900px) {
+  body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(360px, 34vw, 440px);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+  }
+  .bar { grid-column: 1 / -1; grid-row: 1; }
+  .modebar { grid-column: 1 / -1; grid-row: 2; }
+  .stage {
+    grid-column: 1; grid-row: 3;
+    border-bottom: none;
+    border-right: 1px solid var(--line-ink);
+  }
+  .panel {
+    grid-column: 2; grid-row: 3;
+    max-height: none; min-height: 0; overflow-y: auto;
+    border-top: none;
+    display: flex; flex-direction: column;
+  }
+  .panel > .sect, .panel > .thumbs, .panel > .row { flex: 0 0 auto; }
+  .panel .actions { margin-top: auto; position: sticky; bottom: 0; }
+  .panel .sect { padding: 12px 0 14px; }
+  .thumbs { flex-wrap: wrap; padding: 14px 14px 10px; }
+  .thumb-item, .thumb-add { width: 64px; height: 64px; }
+  .zoomwrap { height: 118px; }
+  .actions { position: sticky; bottom: 0; padding-bottom: 14px; z-index: 5; }
+  .btn { height: 44px; }
+  .empty { font-size: 13px; }
+  .empty .big { font-size: 20px; }
+  .empty .pick { height: 44px; }
+  .pc-hint {
+    display: block;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: .04em;
+    color: var(--muted-on-ink);
+  }
+  .row.pc-only { display: flex; }
+  .sect.pc-only { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+  .sect.pc-only .loglist { flex: 1 1 auto; min-height: 80px; }
+  .badge { font-size: 11px; padding: 5px 9px; }
+  .label { font-size: 14px; }
+}
+
+/* ---------- 横屏手机 / 矮窗口：同样双栏，压缩侧栏 ---------- */
+@media (min-width: 700px) and (max-height: 540px) {
+  body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    height: 100dvh;
+  }
+  .bar { grid-column: 1 / -1; grid-row: 1; height: 46px; padding-top: 0; }
+  .bar h1 { font-size: 15px; }
+  .bar h1::after { display: none; }
+  .modebar { grid-column: 1 / -1; grid-row: 2; padding: 4px 14px; }
+  .modetab { height: 30px; font-size: 12px; }
+  .modetab::before { font-size: 8px; }
+  .stage {
+    grid-column: 1; grid-row: 3;
+    border-bottom: none; border-right: 1px solid var(--line-ink);
+  }
+  .panel {
+    grid-column: 2; grid-row: 3;
+    max-height: none; min-height: 0; overflow-y: auto;
+    border-top: none; display: flex; flex-direction: column;
+  }
+  .panel > .sect, .panel > .thumbs, .panel > .row { flex: 0 0 auto; }
+  .panel .actions {
+    margin-top: auto; position: sticky; bottom: 0;
+    padding-top: 8px; padding-bottom: 8px;
+  }
+  .btn { height: 40px; }
+  .thumbs { flex-wrap: wrap; padding: 8px 14px 4px; }
+  .thumb-item, .thumb-add { width: 48px; height: 48px; }
+  .zoomwrap { display: none; }
+  .pc-only { display: none !important; }
+  .sect { padding: 6px 0 8px; }
+  .tab { height: 36px; }
+  .slider { height: 40px; }
+  .slider .track { top: 15px; }
+  .slider .thumb { top: 7px; }
+}
+
+/* ---------- 桌面指针：只加轻微反馈 ---------- */
+@media (min-width: 900px) and (hover: hover) {
+  .thumb-item:hover { border-color: var(--ink); }
+  .thumb-add:hover { color: var(--ink); }
+  .footlinks a:hover { color: var(--ink); }
+}

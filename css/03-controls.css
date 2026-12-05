@@ -1,0 +1,182 @@
+/* ============================================================
+ * 03-controls.css · 控件与反馈层
+ * 区域放大条、按钮组、分段标签、滑块、表单字段、复选、日志、提示与加载层。
+ * 所有样式表按 index.html 中的顺序加载。
+ * ============================================================ */
+
+/* ---------- 区域放大：纸面板里的墨色取景窗 ---------- */
+.zoomwrap{
+  position:relative; margin:0 14px 10px; height:88px;
+  background:var(--stage); border:1px solid var(--ink); overflow:hidden;
+}
+.zoomwrap canvas{display:block; width:100%; height:100%;}
+.zoomlab{
+  position:absolute; left:6px; bottom:5px; padding:1px 5px;
+  background:rgba(12,13,12,.82); color:var(--signal);
+  border:1px solid var(--line-ink);
+  font-family:var(--font-mono); font-size:9px; letter-spacing:.12em;
+  pointer-events:none;
+}
+
+/* ---------- 小按钮 ---------- */
+.chips{display:flex; gap:8px; padding:0 14px; flex-wrap:wrap;}
+.chip{
+  height:32px; padding:0 10px;
+  background:transparent; color:var(--ink); border:1px solid var(--line-ink);
+  font-size:12px; font-weight:500; letter-spacing:.02em;
+  transition:background .12s, color .12s;
+}
+.chip:hover:not(:disabled){background:var(--ink); color:var(--paper);}
+.chip.light{background:var(--signal); color:var(--ink); border-color:var(--ink); font-weight:700;}
+.chip.light:hover:not(:disabled){background:var(--signal-deep); color:var(--ink);}
+.chip:disabled{opacity:.32; cursor:not-allowed;}
+
+/* ---------- 区域列表：多区域时快速切换 ---------- */
+.rect-count{
+  font-family:var(--font-mono); font-size:10px; letter-spacing:.06em;
+  color:var(--muted); white-space:nowrap;
+}
+.rects{
+  display:flex; gap:6px; padding:0 14px 10px;
+  overflow-x:auto; -webkit-overflow-scrolling:touch;
+}
+.rects[hidden]{display:none;}
+.rects::-webkit-scrollbar{display:none;}
+.rect-item{
+  flex:0 0 auto; display:flex; align-items:center; gap:6px;
+  height:32px; padding:0 8px;
+  border:1px solid var(--line-ink); background:transparent; color:var(--ink);
+  font-size:11px;
+}
+.rect-item .idx,
+.rect-item .dim{
+  font-family:var(--font-mono); font-size:10px; letter-spacing:.02em;
+  color:var(--muted);
+}
+.rect-item:hover:not(.on){background:var(--paper-hi);}
+.rect-item.on{background:var(--signal); border-color:var(--ink);}
+.rect-item.on .idx,
+.rect-item.on .dim{color:var(--ink);}
+
+/* ---------- 分段标签 ---------- */
+.tabs{display:flex; gap:6px; padding:4px 14px 10px;}
+.tab{
+  position:relative; flex:1 1 0; height:38px; padding:0; overflow:hidden;
+  border:1px solid var(--line-ink); background:transparent; color:var(--ink);
+  font-size:13px; font-weight:700; letter-spacing:.02em;
+}
+.tab:hover:not(.on){background:var(--paper-hi);}
+.tab.on{background: #383838; color:var(--paper);}
+.tab.on::after{
+  content:""; position:absolute; left:4px; right:4px; bottom:1px; height:1px;
+  background:var(--signal);
+}
+
+/* ---------- 滑块 ---------- */
+.slider{position:relative; height:46px; margin:0 16px 4px; touch-action:none;}
+.slider .track{
+  position:absolute; left:0; right:0; top:17px; height:10px;
+  background:var(--paper-lo); border:1px solid var(--ink); overflow:hidden;
+}
+.slider .fill{position:absolute; left:0; top:0; bottom:0; background:var(--signal);}
+.slider .ticks{
+  position:absolute; inset:0; opacity:.3;
+  background:repeating-linear-gradient(90deg, transparent 0 23px, var(--ink) 23px 24px);
+}
+.slider .thumb{
+  position:absolute; top:9px; width:22px; height:26px; margin-left:-11px;
+  background:#383838; border:1px solid var(--ink); pointer-events:none;
+}
+.slider .thumb::before{
+  content:""; position:absolute; left:2px; right:2px; top:2px; height:1px;
+  background:var(--signal);
+}
+
+/* ---------- 提示与加载 ---------- */
+.toast{
+  position:fixed; left:50%; bottom:calc(100px + env(safe-area-inset-bottom));
+  transform:translateX(-50%) translateY(10px);
+  background:var(--ink); color:var(--paper);
+  border:1px solid var(--ink); border-left:4px solid var(--signal);
+  padding:10px 14px;
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.02em;
+  opacity:0; pointer-events:none; transition:opacity .18s, transform .18s;
+  max-width:82vw; text-align:center; z-index:30;
+  box-shadow:6px 6px 0 rgba(16,17,16,.16);
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+.busy{
+  position:fixed; inset:0; z-index:40;
+  background:rgba(12,13,12,.82); color:var(--paper);
+  display:none; align-items:center; justify-content:center;
+  font-family:var(--font-mono); font-size:13px; letter-spacing:.06em;
+}
+.busy.show{display:flex;}
+.busy .box{
+  background:var(--paper); color:var(--ink);
+  border:1px solid var(--ink); border-top:3px solid var(--signal);
+  padding:20px 28px; text-align:center;
+  box-shadow:8px 8px 0 rgba(0,0,0,.25);
+}
+.busy .bar2{
+  width:190px; height:10px; margin:14px auto 0; position:relative;
+  background:var(--paper-lo); border:1px solid var(--ink);
+}
+.busy .bar2 i{position:absolute; left:0; top:0; bottom:0; width:0; background:var(--signal);}
+
+/* ---------- 表单 ---------- */
+.frow{display:flex; gap:10px; padding:0 14px 10px; align-items:center; flex-wrap:wrap;}
+.f{display:flex; align-items:center; gap:8px; flex:1 1 140px; min-width:0;}
+.f.small{flex:0 0 auto;}
+.f > span{white-space:nowrap; flex:0 0 auto;}
+#namePreview{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:70%;}
+
+.f input[type=text],
+.f input[type=number]{
+  flex:1 1 auto; min-width:0; height:34px;
+  background:var(--paper-hi); border:1px solid var(--ink); color:var(--ink);
+  font-family:var(--font-mono); font-size:14px;
+  padding:0 8px; appearance:none; -webkit-appearance:none;
+  transition:box-shadow .12s;
+}
+.f.small input{width:68px; flex:none;}
+.f input:focus{
+  outline:none; border-color:var(--ink);
+  box-shadow:0 0 0 3px var(--signal);
+}
+.f input[type=color]{
+  flex:0 0 auto; width:52px; height:34px; padding:2px;
+  background:var(--paper-hi); border:1px solid var(--ink); cursor:pointer;
+}
+
+.chk{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink);}
+.chk input{
+  appearance:none; -webkit-appearance:none;
+  flex:0 0 auto; width:18px; height:18px; margin:0;
+  background:var(--paper-hi); border:1px solid var(--ink); position:relative;
+}
+.chk input:checked{background:var(--ink);}
+.chk input:checked::after{
+  content:""; position:absolute; left:5px; top:1px; width:5px; height:10px;
+  border-right:2px solid var(--signal); border-bottom:2px solid var(--signal);
+  transform:rotate(40deg);
+}
+
+/* ---------- 日志 ---------- */
+.loglist{
+  margin:0 14px 6px; padding:8px 10px;
+  background:var(--paper-hi); border:1px solid var(--ink);
+  font-family:var(--font-mono); font-size:11px; line-height:1.7;
+  color:var(--muted); overflow-y:auto;
+  white-space:pre-wrap; word-break:break-all;
+}
+
+/* ---------- 棋盘格 ---------- */
+.checker{
+  background-image:
+    linear-gradient(45deg, var(--line) 25%, transparent 25%, transparent 75%, var(--line) 75%),
+    linear-gradient(45deg, var(--line) 25%, transparent 25%, transparent 75%, var(--line) 75%);
+  background-size:16px 16px;
+  background-position:0 0, 8px 8px;
+}
