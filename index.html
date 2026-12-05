@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Wiki人的图片小工具</title>
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACGElEQVR4nO3cMUoDYRhF0T8iWMR+1pGkDi7CdboISe8+0mth5wZyBUeEmfGcMiHDFJdXfWR3OJ4G3HJ381MQB9+xHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBuh+LsX9+n/3bj5fHMcbn8Tr7CQ9v00LeYTksB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQdofjqb/lX7McrOH6fBu34/tfv8NyWA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiILk+J1kO1nB9vo3b8Wma///l1+v89/8LloMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SK7PSZaDNVyfb+N2/Hx+mv2Ey+V1LInlIImDJA6SOEjiIImDJA6SOBAHP2c5SOIgiYMkDpI4SOIgiYMkDpI4SOIguT4nWQ6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiYJQvDBg0Wm28/OgAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACGElEQVR4nO3cMUoDYRhF0T8iWMR+1pGkDi7CdboISe8+0mth5wZyBUeEmfGcMiHDFJdXfWR3OJ4G3HJ381MQB9+xHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBuh+LsX9+n/3bj5fHMcbn8Tr7CQ9v00LeYTksB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQdofjqb/lX7McrOH6fBu34/tfv8NyWA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiILk+J1kO1nB9vo3b8Wma///l1+v89/8LloMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SK7PSZaDNVyfb+N2/Hx+mv2Ey+V1LInlIImDJA6SOEjiIImDJA6SOBAHP2c5SOIgiYMkDpI4SOIgiYMkDpI4SOIguT4nWQ6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiYJQvDBg0Wm28/OgAAAAASUVORK5CYII=">
 <style>
   :root{
     --bg:#313233; --panel:#48494a; --panel-dark:#3c3d3e; --field:#2b2c2d;
@@ -171,10 +171,10 @@
   /* ---------- 顶部模式标签 ---------- */
   .modebar{background:var(--panel-dark); border-bottom:2px solid var(--border);
     padding:6px 14px; display:flex; justify-content:center;}
-  .modetabs{display:flex; gap:6px; width:min(300px, 100%);}
+  .modetabs{display:flex; gap:6px; width:min(350px, 100%);}
   .modetab{flex:1 1 0; height:36px; border:2px solid var(--border);
-    background:var(--gray); color:var(--dark-text); font-size:14px; font-weight:700;
-    padding:0; position:relative;}
+    background:var(--gray); color:var(--dark-text); font-size:13px; font-weight:700;
+    padding:0; position:relative; white-space:nowrap;}
   .modetab.on{background:var(--green); color:#fff;}
   .modetab.on::after{content:""; position:absolute; left:10px; right:10px; bottom:2px;
     height:4px; background:#fff;}
@@ -185,6 +185,13 @@
   .ratios .rtab.on{background:var(--green); color:#fff;}
   .ratios .rtab.on::after{content:""; position:absolute; left:8px; right:8px;
     bottom:2px; height:4px; background:#fff;}
+
+  /* ---------- 透明裁边 ---------- */
+  .trimnote{padding:0 14px 2px; line-height:1.6;}
+  .checker{background-image:
+      linear-gradient(45deg,#5a5b5d 25%,transparent 25%,transparent 75%,#5a5b5d 75%),
+      linear-gradient(45deg,#5a5b5d 25%,transparent 25%,transparent 75%,#5a5b5d 75%);
+    background-size:16px 16px; background-position:0 0,8px 8px;}
 
   /* ---------- PC / 平板：宽屏双栏 ---------- */
   @media (min-width: 900px) {
@@ -278,6 +285,7 @@
   <div class="modetabs">
     <button class="modetab on" data-tab="blur">打码</button>
     <button class="modetab" data-tab="crop">裁剪</button>
+    <button class="modetab" data-tab="trim">透明裁边</button>
   </div>
 </div>
 
@@ -357,6 +365,26 @@
     </div>
   </div>
 
+  <div class="sect only-trim" style="display:none">
+    <div class="row"><span class="label">透明边裁剪</span>
+      <span class="muted" id="trimInfo">自动检测透明边</span></div>
+    <div class="frow">
+      <label class="f small"><span class="muted">透明阈值</span>
+        <input type="number" id="trimThreshold" value="1" min="1" max="254" step="1"></label>
+      <label class="f small"><span class="muted">留白</span>
+        <input type="number" id="trimPad" value="0" min="0" max="2000" step="1"></label>
+      <span class="muted">px</span>
+    </div>
+    <div class="chips">
+      <button class="chip light" id="trimRun">一键裁边</button>
+      <button class="chip" id="trimReset">恢复默认</button>
+      <button class="chip" id="trimAll">只裁这张</button>
+    </div>
+    <div class="muted trimnote">
+      自动寻找多余透明像素并裁剪（alpha ≥ 阈值），固定输出 PNG。
+    </div>
+  </div>
+
   <div class="sect">
     <div class="row"><span class="label">输出文件名</span>
       <span class="muted" id="namePreview">示例：…</span></div>
@@ -368,7 +396,7 @@
     </div>
     <div class="frow">
       <label class="chk"><input type="checkbox" id="lossless" checked><span>无损 PNG</span></label>
-      <span class="muted">不压缩、画质无损（文件会更大）</span>
+      <span class="muted" id="losslessNote">不压缩、画质无损（文件会更大）</span>
     </div>
     <div class="frow">
       <label class="chk"><input type="checkbox" id="numbering"><span>顺序编号</span></label>
@@ -406,6 +434,7 @@
 /* ============================================================
  * 截图打码 · 手机版
  * 纯前端实现：图片不离开设备；高斯模糊/马赛克在 Canvas 上完成。
+ * 另有「裁剪」与「透明裁边」（PNG 无损）两个模式。
  * ============================================================ */
 
 const ORE = {
@@ -415,7 +444,7 @@ const ORE = {
 const DEFAULT_RECT = [0.078914, 0.957639, 0.146465, 0.9875];
 
 const state = {
-  items: [],          // {file, name, url, img, w, h, exportBlob, sig}
+  items: [],          // {file, name, url, img, w, h, exportBlob, sig, trim}
   index: -1,
   rects: [DEFAULT_RECT.slice()],
   sel: 0,
@@ -423,16 +452,18 @@ const state = {
   mode: "gaussian",
   fill: "#12141a",
   lossless: true,
+  losslessUser: true,
   busy: false,
-  tab: "blur",                 // blur | crop
+  tab: "blur",                 // blur | crop | trim
   cropMode: "ratio",           // ratio | custom
   cropRatio: "16:9",
   cropScale: 1,
   cropW: 1920,
   cropH: 1080,
-  cropOffset: { x: 0.5, y: 0.5 }
+  cropOffset: { x: 0.5, y: 0.5 },
+  trimThreshold: 1,            // alpha ≥ 该值才算「内容」
+  trimPad: 0                   // 裁切后四周多留的像素
 };
-
 const els = {
   stage: document.getElementById("stage"),
   view: document.getElementById("view"),
@@ -467,6 +498,7 @@ const els = {
   suffix: document.getElementById("suffixInput"),
   numbering: document.getElementById("numbering"),
   lossless: document.getElementById("lossless"),
+  losslessNote: document.getElementById("losslessNote"),
   startNum: document.getElementById("startNum"),
   padZero: document.getElementById("padZero"),
   namePreview: document.getElementById("namePreview"),
@@ -476,6 +508,12 @@ const els = {
   customSize: document.getElementById("customSize"),
   cropW: document.getElementById("cropW"),
   cropH: document.getElementById("cropH"),
+  trimInfo: document.getElementById("trimInfo"),
+  trimThreshold: document.getElementById("trimThreshold"),
+  trimPad: document.getElementById("trimPad"),
+  trimRun: document.getElementById("trimRun"),
+  trimReset: document.getElementById("trimReset"),
+  trimAll: document.getElementById("trimAll"),
   loglist: document.getElementById("loglist"),
   logCount: document.getElementById("logCount")
 };
@@ -547,6 +585,7 @@ function sig() {
     l: state.lossless, cm: state.cropMode, cr: state.cropRatio,
     cw: state.cropW, ch: state.cropH, cs: state.cropScale,
     cx: state.cropOffset.x, cy: state.cropOffset.y,
+    tt: state.trimThreshold, tp: state.trimPad,
     sfx: els.suffix.value
   });
 }
@@ -609,7 +648,7 @@ async function addFiles(fileList) {
       state.items.push({
         file: f, name: f.name, url,
         img, w, h,
-        exportBlob: null, sig: ""
+        exportBlob: null, sig: "", trim: null
       });
     } catch (e) {
       console.warn(e);
@@ -646,7 +685,6 @@ function buildPreview(item, dw, dh) {
   p.imageSmoothingQuality = "high";
   p.drawImage(item.img, 0, 0, preview.width, preview.height);
 }
-
 /* ---------------- 预览绘制 ---------------- */
 /* ---------------- 裁剪 ---------------- */
 const CROP_RATIOS = { "16:9": 16 / 9, "4:3": 4 / 3, "1:1": 1, "9:16": 9 / 16, "3:4": 3 / 4 };
@@ -833,20 +871,195 @@ function updateCropInfo() {
   els.cropInfo.textContent = `${ratio} · 输出 ${out.w}×${out.h}`;
 }
 
+/* ---------------- 透明边裁剪 ---------------- */
+/* 找出四周多余透明像素的包围盒，按整数像素 1:1 裁切，输出固定为 PNG：
+ *   1) 源文件是 8 位、非隔行 PNG 时走字节级裁切：解压 IDAT → 反过滤 → 裁行 → 重新 DEFLATE，
+ *      半透明像素的 RGB 值逐字节保留（不经过 Canvas 的预乘 alpha 往返）；
+ *   2) 其他情况回退到 Canvas 1:1 像素复制（不缩放、不重采样）后再编码 PNG；
+ *   3) 完全没有透明边时直接复用原文件字节，零重编码。 */
+const TRIM_TH_MIN = 1, TRIM_TH_MAX = 254, TRIM_PAD_MAX = 2000;
+
+function trimKey() {
+  return state.trimThreshold + "|" + state.trimPad;
+}
+
+function trimRectFor(item) {
+  const t = item.trim;
+  if (t && t.key === trimKey() && t.box) return t.box;
+  return { x: 0, y: 0, w: item.w, h: item.h };
+}
+
+function trimIsFull(item) {
+  const r = trimRectFor(item);
+  return r.x === 0 && r.y === 0 && r.w === item.w && r.h === item.h;
+}
+
+/* 分带扫描 alpha 通道，避免一次性 getImageData 整张大图 */
+let LE = (() => {
+  const b = new ArrayBuffer(4);
+  new Uint32Array(b)[0] = 1;
+  return new Uint8Array(b)[0] === 1;
+})();
+function alphaOf(u32, i) { return LE ? (u32[i] >>> 24) : (u32[i] & 0xff); }
+
+async function detectTrimBox(item) {
+  const W = Math.max(1, item.w | 0), H = Math.max(1, item.h | 0);
+  const th = clamp(Math.round(state.trimThreshold), TRIM_TH_MIN, 255);
+  const pad = clamp(Math.round(state.trimPad), 0, TRIM_PAD_MAX);
+
+  let minX = W, minY = -1, maxX = -1, maxY = -1;
+  const bandRows = Math.max(1, Math.min(H, Math.floor(4194304 / W)));
+  const band = document.createElement("canvas");
+  band.width = W;
+  band.height = Math.min(bandRows, H);
+  const g = band.getContext("2d", { willReadFrequently: true });
+
+  for (let y0 = 0; y0 < H; y0 += bandRows) {
+    const bh = Math.min(bandRows, H - y0);
+    if (band.height !== bh) band.height = bh;   // 改高度会重置画布状态
+    g.imageSmoothingEnabled = false;
+    g.clearRect(0, 0, W, bh);
+    g.drawImage(item.img, 0, y0, W, bh, 0, 0, W, bh);
+    const data = g.getImageData(0, 0, W, bh).data;
+    const u32 = new Uint32Array(data.buffer, data.byteOffset, W * bh);
+    for (let ry = 0; ry < bh; ry++) {
+      const off = ry * W;
+      let first = -1, last = -1;
+      for (let x = 0; x < W; x++) {
+        if (alphaOf(u32, off + x) >= th) { first = x; break; }
+      }
+      if (first < 0) continue;
+      for (let x = W - 1; x > first; x--) {
+        if (alphaOf(u32, off + x) >= th) { last = x; break; }
+      }
+      if (last < 0) last = first;
+      const ay = y0 + ry;
+      if (minY < 0) minY = ay;
+      maxY = ay;
+      if (first < minX) minX = first;
+      if (last > maxX) maxX = last;
+    }
+    // 让出主线程，长图不至于卡死界面
+    if (y0 + bandRows < H) await new Promise(r => setTimeout(r, 0));
+  }
+
+  if (minY < 0) return { x: 0, y: 0, w: W, h: H };   // 整张全透明
+  const x0 = Math.max(0, minX - pad);
+  const y0 = Math.max(0, minY - pad);
+  const x1 = Math.min(W, maxX + 1 + pad);
+  const y1 = Math.min(H, maxY + 1 + pad);
+  return { x: x0, y: y0, w: Math.max(1, x1 - x0), h: Math.max(1, y1 - y0) };
+}
+
+function ensureTrimBox(item) {
+  const key = trimKey();
+  if (item.trim && item.trim.key === key) return Promise.resolve(item.trim.box);
+  if (item.trimBusy && item.trimBusy.key === key) return item.trimBusy.p;
+  const p = detectTrimBox(item).then(box => {
+    item.trim = { key, box };
+    return box;
+  }).catch(err => {
+    console.warn("透明边检测失败", err);
+    const full = { x: 0, y: 0, w: item.w, h: item.h };
+    item.trim = { key, box: full };
+    return full;
+  });
+  item.trimBusy = { key, p };
+  const clear = () => { if (item.trimBusy && item.trimBusy.key === key) item.trimBusy = null; };
+  p.then(clear, clear);
+  return p;
+}
+
+function drawTrimOverlay(item) {
+  const r = trimRectFor(item);
+  const { ox, oy, dw, dh } = matrix;
+  const x = ox + (r.x / item.w) * dw;
+  const y = oy + (r.y / item.h) * dh;
+  const w = Math.max(1, (r.w / item.w) * dw);
+  const h = Math.max(1, (r.h / item.h) * dh);
+  const full = r.x === 0 && r.y === 0 && r.w === item.w && r.h === item.h;
+  ctx.save();
+  if (!full) {
+    ctx.fillStyle = "rgba(0,0,0,.55)";
+    ctx.fillRect(ox, oy, dw, Math.max(0, y - oy));
+    ctx.fillRect(ox, y + h, dw, Math.max(0, oy + dh - (y + h)));
+    ctx.fillRect(ox, y, Math.max(0, x - ox), h);
+    ctx.fillRect(x + w, y, Math.max(0, ox + dw - (x + w)), h);
+  }
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 2;
+  ctx.setLineDash([6, 4]);
+  ctx.strokeRect(x + 1, y + 1, Math.max(1, w - 2), Math.max(1, h - 2));
+  ctx.setLineDash([]);
+  // 四角小标记
+  ctx.fillStyle = "#ffffff";
+  ctx.strokeStyle = "#1e1f20";
+  ctx.lineWidth = 1;
+  for (const [hx, hy] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]) {
+    ctx.fillRect(hx - 4, hy - 4, 8, 8);
+    ctx.strokeRect(hx - 4, hy - 4, 8, 8);
+  }
+  ctx.restore();
+}
+
+function updateTrimInfo(item) {
+  if (!els.trimInfo) return;
+  const it = item || current();
+  if (!it) { els.trimInfo.textContent = "自动检测透明边"; return; }
+  if (!(it.trim && it.trim.key === trimKey())) {
+    els.trimInfo.textContent = "检测中…";
+    return;
+  }
+  const b = it.trim.box;
+  if (b.x === 0 && b.y === 0 && b.w === it.w && b.h === it.h) {
+    els.trimInfo.textContent = `无透明边 · ${it.w}×${it.h}`;
+  } else {
+    const cut = Math.round((1 - (b.w * b.h) / (it.w * it.h)) * 100);
+    els.trimInfo.textContent = `${it.w}×${it.h} → ${b.w}×${b.h} · 裁掉 ${cut}% 面积`;
+  }
+}
+
+/* 切到裁边模式时把预览里的每张图都算一遍（顺带预热导出） */
+async function prewarmTrim() {
+  if (state.tab !== "trim") return;
+  for (const it of state.items) {
+    try { await ensureTrimBox(it); } catch (e) { console.warn(e); }
+  }
+  if (state.tab !== "trim") return;
+  render();
+  updateTrimInfo();
+  schedulePrepare();
+}
+
+const MODE_SUFFIX = { blur: "_已打码", crop: "_裁剪", trim: "_裁边" };
+
 function setTab(tab) {
   state.tab = tab;
   document.querySelectorAll(".modetab").forEach(b =>
     b.classList.toggle("on", b.dataset.tab === tab));
-  document.querySelectorAll(".only-blur").forEach(el =>
-    el.style.display = tab === "blur" ? "" : "none");
-  document.querySelectorAll(".only-crop").forEach(el =>
-    el.style.display = tab === "crop" ? "" : "none");
-  if (!suffixCustom) els.suffix.value = tab === "crop" ? "_裁剪" : "_已打码";
+  document.querySelectorAll(".only-blur, .only-crop, .only-trim").forEach(el =>
+    el.style.display = el.classList.contains("only-" + tab) ? "" : "none");
+  if (!suffixCustom) els.suffix.value = MODE_SUFFIX[tab] || "_已打码";
+  // 透明裁边固定输出 PNG，这里临时锁住「无损 PNG」勾选
+  if (tab === "trim") {
+    if (!els.lossless.disabled) state.losslessUser = els.lossless.checked;
+    els.lossless.checked = true;
+    els.lossless.disabled = true;
+    state.lossless = true;
+    if (els.losslessNote) els.losslessNote.textContent = "透明裁边固定输出 PNG";
+  } else if (els.lossless.disabled) {
+    els.lossless.disabled = false;
+    els.lossless.checked = state.losslessUser !== false;
+    state.lossless = els.lossless.checked;
+    if (els.losslessNote) els.losslessNote.textContent = "不压缩、画质无损（文件会更大）";
+  }
   updateNamePreview();
   updateCropInfo();
+  updateTrimInfo();
   invalidateExports();
   render();
   schedulePrepare();
+  if (tab === "trim") prewarmTrim();
 }
 
 function render() {
@@ -880,6 +1093,23 @@ function render() {
     const out = cropOutSize(item);
     els.badge.textContent = `${item.w}×${item.h} → ${out.w}×${out.h}`;
     updateCropInfo();
+    return;
+  }
+
+  if (state.tab === "trim") {
+    drawTrimOverlay(item);
+    els.badge.style.display = "block";
+    const b = trimRectFor(item);
+    const known = !!(item.trim && item.trim.key === trimKey());
+    els.badge.textContent = known
+      ? `${item.w}×${item.h} → ${b.w}×${b.h}`
+      : `${item.w}×${item.h} · 检测中…`;
+    updateTrimInfo(item);
+    if (!known) {
+      ensureTrimBox(item).then(() => {
+        if (current() === item && state.tab === "trim") render();
+      });
+    }
     return;
   }
 
@@ -1067,7 +1297,6 @@ function applyMaskPx(c, x0, y0, x1, y1, radius) {
   cctx.drawImage(tmp, cx0, cy0);
   cctx.restore();
 }
-
 function applyMaskFull(c, item, rect) {
   const W = item.w, H = item.h;
   const radius = Math.max(1, Math.round(state.strength / 1000 * W));
@@ -1163,9 +1392,203 @@ function renderFull(item) {
   return c;
 }
 
+/* ---------------- PNG 字节级无损裁切 ---------------- */
+const PNG_SIG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+const PNG_CHANNELS = { 0: 1, 2: 3, 4: 2, 6: 4 };
+const PNG_KEEP_META = new Set([
+  "iCCP", "sRGB", "gAMA", "cHRM", "pHYs", "sBIT", "tRNS",
+  "eXIf", "tIME", "tEXt", "zTXt", "iTXt", "bKGD"
+]);
+const PNG_RAW_LIMIT = 96 * 1024 * 1024;   // 解压后像素数据上限，超了就走 Canvas
+
+function readBE32(b, o) {
+  return ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]) >>> 0;
+}
+function writeBE32(b, o, v) {
+  b[o] = (v >>> 24) & 255; b[o + 1] = (v >>> 16) & 255;
+  b[o + 2] = (v >>> 8) & 255; b[o + 3] = v & 255;
+}
+function concatBytes(list) {
+  let n = 0;
+  for (const c of list) n += c.length;
+  const out = new Uint8Array(n);
+  let p = 0;
+  for (const c of list) { out.set(c, p); p += c.length; }
+  return out;
+}
+function pngChunk(type, data) {
+  const out = new Uint8Array(12 + data.length);
+  writeBE32(out, 0, data.length);
+  for (let i = 0; i < 4; i++) out[4 + i] = type.charCodeAt(i) & 255;
+  out.set(data, 8);
+  writeBE32(out, 8 + data.length, crc32(out.subarray(4, 8 + data.length)));
+  return out;
+}
+async function inflateBytes(data) {
+  const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function deflateBytes(data) {
+  const stream = new Blob([data]).stream().pipeThrough(new CompressionStream("deflate"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+/* 反过滤：把 PNG 扫描线还原成原始取样值（仅 8 位非隔行） */
+function pngUnfilter(raw, out, stride, h, bpp) {
+  let prev = new Uint8Array(stride);
+  let p = 0;
+  for (let y = 0; y < h; y++) {
+    if (p + 1 + stride > raw.length) return false;
+    const ft = raw[p++];
+    const row = out.subarray(y * stride, (y + 1) * stride);
+    row.set(raw.subarray(p, p + stride));
+    p += stride;
+    if (ft === 1) {
+      for (let i = bpp; i < stride; i++) row[i] = (row[i] + row[i - bpp]) & 255;
+    } else if (ft === 2) {
+      for (let i = 0; i < stride; i++) row[i] = (row[i] + prev[i]) & 255;
+    } else if (ft === 3) {
+      for (let i = 0; i < stride; i++) {
+        const a = i >= bpp ? row[i - bpp] : 0;
+        row[i] = (row[i] + ((a + prev[i]) >> 1)) & 255;
+      }
+    } else if (ft === 4) {
+      for (let i = 0; i < stride; i++) {
+        const a = i >= bpp ? row[i - bpp] : 0;
+        const b = prev[i];
+        const c = i >= bpp ? prev[i - bpp] : 0;
+        const pa = Math.abs(b - c);
+        const pb = Math.abs(a - c);
+        const pc = Math.abs(a + b - 2 * c);
+        const pr = (pa <= pb && pa <= pc) ? a : (pb <= pc ? b : c);
+        row[i] = (row[i] + pr) & 255;
+      }
+    } else if (ft !== 0) {
+      return false;
+    }
+    prev = row;
+  }
+  return true;
+}
+
+/* 返回裁切后的 PNG Blob；不支持的情况返回 null（调用方回退 Canvas） */
+async function pngByteCrop(item, rect) {
+  if (typeof DecompressionStream !== "function" || typeof CompressionStream !== "function") return null;
+  if (!/\.png$/i.test(item.name || "") && !/^image\/png$/i.test(item.file.type || "")) return null;
+
+  const bytes = new Uint8Array(await item.file.arrayBuffer());
+  if (bytes.length < 8) return null;
+  for (let i = 0; i < 8; i++) if (bytes[i] !== PNG_SIG[i]) return null;
+
+  let p = 8, ihdr = null;
+  const idat = [], meta = [];
+  while (p + 12 <= bytes.length) {
+    const len = readBE32(bytes, p);
+    const type = String.fromCharCode(bytes[p + 4], bytes[p + 5], bytes[p + 6], bytes[p + 7]);
+    const d0 = p + 8, d1 = d0 + len;
+    if (d1 + 4 > bytes.length) return null;
+    const data = bytes.subarray(d0, d1);
+    if (type === "IHDR") {
+      ihdr = {
+        w: readBE32(data, 0), h: readBE32(data, 4),
+        bitDepth: data[8], colorType: data[9],
+        comp: data[10], filter: data[11], interlace: data[12]
+      };
+    } else if (type === "IDAT") {
+      idat.push(data);
+    } else if (type === "IEND") {
+      break;
+    } else if (PNG_KEEP_META.has(type)) {
+      meta.push({ type, data: data.slice() });
+    }
+    p = d1 + 4;
+  }
+  if (!ihdr || !idat.length) return null;
+  // 带 EXIF 的 PNG 可能被浏览器旋转显示，字节裁切会对不上，交给 Canvas
+  if (meta.some(m => m.type === "eXIf")) return null;
+
+  const ch = PNG_CHANNELS[ihdr.colorType];
+  if (!ch) return null;                                     // 调色板等类型交给 Canvas
+  if (ihdr.comp !== 0 || ihdr.filter !== 0) return null;
+  if (ihdr.interlace !== 0 || ihdr.bitDepth !== 8) return null;
+
+  const W = ihdr.w, H = ihdr.h;
+  if (!W || !H) return null;
+  if (W * H * ch > PNG_RAW_LIMIT) return null;
+
+  const stride = W * ch;
+  const raw = await inflateBytes(concatBytes(idat));
+  if (raw.length < (stride + 1) * H) return null;
+
+  const img = new Uint8Array(stride * H);
+  if (!pngUnfilter(raw, img, stride, H, ch)) return null;
+
+  const x0 = Math.max(0, Math.min(W - 1, rect.x | 0));
+  const y0 = Math.max(0, Math.min(H - 1, rect.y | 0));
+  const w0 = Math.max(1, Math.min(W - x0, rect.w | 0));
+  const h0 = Math.max(1, Math.min(H - y0, rect.h | 0));
+  const cs = w0 * ch;
+
+  const outRaw = new Uint8Array((cs + 1) * h0);
+  for (let y = 0; y < h0; y++) {
+    const o = y * (cs + 1);
+    outRaw[o] = 0;                                          // 每行过滤器 = None
+    const src = (y0 + y) * stride + x0 * ch;
+    outRaw.set(img.subarray(src, src + cs), o + 1);
+  }
+
+  const z = await deflateBytes(outRaw);
+  if (!z.length) return null;
+
+  const ih = new Uint8Array(13);
+  writeBE32(ih, 0, w0); writeBE32(ih, 4, h0);
+  ih[8] = 8; ih[9] = ihdr.colorType; ih[10] = 0; ih[11] = 0; ih[12] = 0;
+
+  const parts = [new Uint8Array(PNG_SIG), pngChunk("IHDR", ih)];
+  for (const m of meta) {
+    // tRNS 只对不带 alpha 通道的类型有意义
+    if (m.type === "tRNS" && (ihdr.colorType === 4 || ihdr.colorType === 6)) continue;
+    parts.push(pngChunk(m.type, m.data));
+  }
+  parts.push(pngChunk("IDAT", z), pngChunk("IEND", new Uint8Array(0)));
+  return new Blob(parts, { type: "image/png" });
+}
+
+/* 透明边裁切导出：固定 PNG */
+async function makeTrimFile(item) {
+  const r = trimRectFor(item);
+  const idx = state.items.indexOf(item);
+  const isPngSrc = /\.png$/i.test(item.name || "") || /^image\/png$/i.test(item.file.type || "");
+  const full = r.x === 0 && r.y === 0 && r.w === item.w && r.h === item.h;
+
+  // 没有可裁的透明边：直接复用原文件字节，零重编码
+  if (full && isPngSrc) {
+    return new File([item.file], buildName(item, idx, "png"), { type: "image/png" });
+  }
+  if (isPngSrc) {
+    try {
+      const blob = await pngByteCrop(item, r);
+      if (blob) return new File([blob], buildName(item, idx, "png"), { type: "image/png" });
+      log(`「${item.name}」不是 8 位非隔行 PNG，改用像素级复制`);
+    } catch (e) {
+      console.warn("字节级裁切失败，回退 Canvas", e);
+    }
+  }
+  const c = document.createElement("canvas");
+  c.width = r.w; c.height = r.h;
+  const g = c.getContext("2d");
+  g.imageSmoothingEnabled = false;
+  g.clearRect(0, 0, r.w, r.h);
+  g.drawImage(item.img, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
+  const blob = await canvasToBlob(c, "image/png");
+  if (!blob) throw new Error("PNG 编码失败");
+  return new File([blob], buildName(item, idx, "png"), { type: "image/png" });
+}
+
 /* 输出文件名：前缀（留空=原文件名）+ 编号 / 后缀 */
-function buildName(item, idx) {
-  const ext = state.lossless ? "png" : exportExt(item.name);
+function buildName(item, idx, extOverride) {
+  const ext = extOverride ||
+    (state.tab === "trim" ? "png" : (state.lossless ? "png" : exportExt(item.name)));
   const stem = (item.name || "image").replace(/\.[^.]+$/, "");
   const base = (els.prefix.value || "").trim() || stem;
   if (els.numbering.checked) {
@@ -1204,6 +1627,10 @@ function canvasToBlob(c, type) {
 }
 
 async function makeFile(item) {
+  if (state.tab === "trim") {
+    await ensureTrimBox(item);      // 导出前确保透明边已经算完
+    return makeTrimFile(item);
+  }
   const c = state.tab === "crop" ? renderCropCanvas(item) : renderFull(item);
   let ext = state.lossless ? "png" : exportExt(item.name);
   let type = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" }[ext] || "image/jpeg";
@@ -1289,7 +1716,8 @@ async function saveAll() {
     }
     log(`打包导出 ${files.length} 张`);
     const zip = await makeZip(files.map(f => ({ name: f.name, blob: f })));
-    download(new File([zip], "打码结果.zip", { type: "application/zip" }));
+    const zipStem = state.tab === "trim" ? "裁边结果" : state.tab === "crop" ? "裁剪结果" : "打码结果";
+    download(new File([zip], zipStem + ".zip", { type: "application/zip" }));
     toast(`已打包下载 ${files.length} 张（ZIP）`);
   } catch (e) {
     toast("导出失败：" + e.message);
@@ -1298,7 +1726,6 @@ async function saveAll() {
     setBusy(false);
   }
 }
-
 /* ---------------- ZIP（仅存储，不压缩） ---------------- */
 const CRC_TABLE = (() => {
   const t = new Uint32Array(256);
@@ -1412,6 +1839,7 @@ let cropDrag = null;
 
 view.addEventListener("pointerdown", e => {
   if (!current()) return;
+  if (state.tab === "trim") return;          // 裁边模式只看预览，不画框
   try { view.setPointerCapture(e.pointerId); } catch (err) {}
   if (state.tab === "crop") {
     const item = current();
@@ -1707,6 +2135,82 @@ function readCropSize() {
   });
 });
 
+/* 透明边裁剪：阈值 / 留白 / 一键 */
+function readTrimParams() {
+  const th = parseInt(els.trimThreshold.value, 10);
+  const pad = parseInt(els.trimPad.value, 10);
+  state.trimThreshold = clamp(isNaN(th) ? 1 : th, TRIM_TH_MIN, TRIM_TH_MAX);
+  state.trimPad = clamp(isNaN(pad) ? 0 : pad, 0, TRIM_PAD_MAX);
+}
+
+function resetTrimCache() {
+  state.items.forEach(it => { it.trim = null; it.trimBusy = null; });
+  invalidateExports();
+}
+
+[els.trimThreshold, els.trimPad].forEach(el => {
+  el.addEventListener("input", () => { readTrimParams(); updateTrimInfo(); render(); });
+  el.addEventListener("change", () => {
+    readTrimParams();
+    els.trimThreshold.value = state.trimThreshold;
+    els.trimPad.value = state.trimPad;
+    resetTrimCache();
+    render();
+    updateTrimInfo();
+    schedulePrepare();
+    prewarmTrim();
+  });
+});
+
+els.trimRun.addEventListener("click", async () => {
+  if (!state.items.length) { toast("先选择图片"); return; }
+  setBusy(true, 0);
+  let cutCount = 0, cutPx = 0, plainCount = 0;
+  try {
+    for (let i = 0; i < state.items.length; i++) {
+      const it = state.items[i];
+      const box = await ensureTrimBox(it);
+      const cut = it.w * it.h - box.w * box.h;
+      if (cut > 0) { cutCount++; cutPx += cut; } else plainCount++;
+      setBusy(true, (i + 1) / state.items.length);
+    }
+  } catch (e) {
+    console.warn(e);
+  } finally {
+    setBusy(false);
+  }
+  render();
+  updateTrimInfo();
+  invalidateExports();
+  log(`透明边：${cutCount} 张可裁切（省 ${cutPx} 像素）` +
+      (plainCount ? `，${plainCount} 张无透明边` : ""));
+  toast(`裁边完成：${cutCount} 张` + (plainCount ? ` · ${plainCount} 张无透明边` : ""));
+  await saveAll();
+});
+
+els.trimAll.addEventListener("click", async () => {
+  const item = current();
+  if (!item) { toast("先选择图片"); return; }
+  setBusy(true);
+  try { await ensureTrimBox(item); } finally { setBusy(false); }
+  invalidateExports();
+  render();
+  updateTrimInfo();
+  await saveOne();
+});
+
+els.trimReset.addEventListener("click", () => {
+  state.trimThreshold = 1;
+  state.trimPad = 0;
+  els.trimThreshold.value = 1;
+  els.trimPad.value = 0;
+  resetTrimCache();
+  render();
+  updateTrimInfo();
+  schedulePrepare();
+  toast("已恢复默认：阈值 1，留白 0");
+});
+
 [els.prefix, els.suffix, els.numbering, els.startNum, els.padZero].forEach(el => {
   el.addEventListener("input", updateNamePreview);
   el.addEventListener("change", () => { invalidateExports(); updateNamePreview(); schedulePrepare(); });
@@ -1737,7 +2241,7 @@ window.addEventListener("keydown", e => {
   } else if (mod && e.key.toLowerCase() === "s") {
     e.preventDefault();
     saveOne();
-  } else if (e.key === "Delete" && state.rects.length > 1) {
+  } else if (e.key === "Delete" && state.tab === "blur" && state.rects.length > 1) {
     state.rects.splice(state.sel, 1);
     state.sel = Math.max(0, state.rects.length - 1);
     updateRectInfo();
@@ -1820,6 +2324,48 @@ if (params.has("demo") || params.has("selftest")) {
     } catch (e) {
       els.out.textContent = "SELFTEST ERROR " + e.message;
       document.title = "SELFTEST ERROR " + e.message;
+    }
+  })();
+}
+
+/* ---------------- 透明裁边自检（?trimtest=1） ---------------- */
+if (params.has("trimtest")) {
+  (async () => {
+    const report = s => {
+      els.out.textContent = s;
+      document.title = s;
+      els.out.classList.remove("sr");
+      els.out.style.cssText = "position:fixed;left:8px;right:8px;top:64px;z-index:99;" +
+        "background:#000;color:#fff;padding:8px;font-size:12px;white-space:pre-wrap";
+    };
+    try {
+      // 200×120 画布，中间 60×30 不透明色块，四周全透明
+      const src = document.createElement("canvas");
+      src.width = 200; src.height = 120;
+      const sg = src.getContext("2d");
+      sg.fillStyle = "rgb(200,10,20)";
+      sg.fillRect(70, 45, 60, 30);
+      const blob = await canvasToBlob(src, "image/png");
+      const file = new File([blob], "trimtest.png", { type: "image/png" });
+      await addFiles([file]);
+      setTab("trim");
+      const item = current();
+      const box = await ensureTrimBox(item);
+      const outFile = await makeFile(item);
+      const bmp = await createImageBitmap(outFile);
+      const chk = document.createElement("canvas");
+      chk.width = bmp.width; chk.height = bmp.height;
+      const cg = chk.getContext("2d");
+      cg.drawImage(bmp, 0, 0);
+      const px = Array.from(cg.getImageData(0, 0, 1, 1).data);
+      const ok = box.x === 70 && box.y === 45 && box.w === 60 && box.h === 30 &&
+        bmp.width === 60 && bmp.height === 30 &&
+        px[0] === 200 && px[1] === 10 && px[2] === 20 && px[3] === 255;
+      report("TRIMTEST " + (ok ? "OK" : "FAIL") + " " + JSON.stringify({
+        box, out: [bmp.width, bmp.height], corner: px, name: outFile.name, bytes: outFile.size
+      }));
+    } catch (e) {
+      report("TRIMTEST ERROR " + e.message);
     }
   })();
 }
