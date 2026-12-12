@@ -62,7 +62,8 @@ function render() {
   const dw = item.w * s, dh = item.h * s;
   matrix = { s, ox: (W - dw) / 2, oy: (H - dh) / 2, dw, dh };
 
-  if (preview.width !== Math.round(dw) || preview.height !== Math.round(dh)) {
+  const pw = Math.max(1, Math.round(dw)), ph = Math.max(1, Math.round(dh));
+  if (preview._item !== item || preview.width !== pw || preview.height !== ph) {
     buildPreview(item, dw, dh);
   }
 

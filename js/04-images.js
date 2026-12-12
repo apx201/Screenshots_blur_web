@@ -79,6 +79,7 @@ function buildPreview(item, dw, dh) {
   preview = document.createElement("canvas");
   preview.width = Math.max(1, Math.round(dw));
   preview.height = Math.max(1, Math.round(dh));
+  preview._item = item;   // 记录底图来自哪张图：同尺寸的两张图切换时也要重建
   const p = preview.getContext("2d");
   p.imageSmoothingQuality = "high";
   p.drawImage(item.img, 0, 0, preview.width, preview.height);
